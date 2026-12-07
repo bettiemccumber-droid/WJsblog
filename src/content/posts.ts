@@ -19,8 +19,8 @@ const rawPosts = [
     slug: '2027-osechi-hayawari-luxurious-new-year',
     title: '2027年のおせちはこれに決めた！早割を賢く利用して贅沢な年末年始を',
     excerpt:
-      '12月に入ってから本気で調べた、2027年おせちの早割活用メモ。人数・冷蔵庫・冷蔵盛り付けの観点で選んだ記録です。',
-    dateISO: '2026-12-07',
+      '11月末から本気で調べた、2027年おせちの早割活用メモ。人数・冷蔵庫・冷蔵盛り付けの観点で選んだ記録です。',
+    dateISO: '2026-11-26',
     category: 'Product Reviews',
     tags: ['osechi', 'japan', 'new-year', 'hayawari'],
     coverImage: {
