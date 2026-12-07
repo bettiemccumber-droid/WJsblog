@@ -13,12 +13,24 @@ export function PostCard({ post }: { post: Post }) {
             loading="lazy"
             className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
           />
+          {post.isPr ? (
+            <span className="absolute left-3 top-3 rounded-md bg-ink-900/90 px-2.5 py-1 text-[11px] font-bold tracking-wide text-white backdrop-blur">
+              PR
+            </span>
+          ) : null}
         </div>
       </Link>
       <div className="p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal-600">
-          {post.category}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal-600">
+            {post.category}
+          </p>
+          {post.isPr ? (
+            <span className="rounded-md border border-signal-500/30 bg-signal-500/10 px-2 py-0.5 text-[11px] font-bold text-signal-700">
+              広告を含む
+            </span>
+          ) : null}
+        </div>
         <Link to={`/blog/${post.slug}`} className="mt-2 block">
           <h3 className="font-display text-lg font-bold leading-snug text-ink-900 transition group-hover:text-signal-600">
             {post.title}

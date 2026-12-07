@@ -24,12 +24,13 @@ const rawPosts = [
     category: 'Product Reviews',
     tags: ['osechi', 'japan', 'new-year', 'hayawari'],
     coverImage: {
-      src: '/articles/osechi-2027/osechi-wayo-01.jpg',
-      alt: '和洋折衷のおせち三段重',
+      src: '/articles/osechi-2027/osechi-cover-01.jpg',
+      alt: '和洋のおせち二段重',
     },
     readingTimeMinutes: 8,
     blocks: [],
     bodyHtml: osechi2027Html,
+    isPr: true,
   },
   {
     id: 'p-2026-03-22-home-office-essentials',

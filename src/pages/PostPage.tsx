@@ -119,13 +119,20 @@ export function PostPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-              <Link
-                to="/blog"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 backdrop-blur transition hover:bg-white"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Back to Blog
-              </Link>
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  to="/blog"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 backdrop-blur transition hover:bg-white"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Back to Blog
+                </Link>
+                {post.isPr ? (
+                  <span className="inline-flex items-center rounded-md bg-ink-900 px-2.5 py-1 text-[11px] font-bold tracking-wide text-white">
+                    PR
+                  </span>
+                ) : null}
+              </div>
               <h1 className="mt-4 text-2xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
                 {post.title}
               </h1>

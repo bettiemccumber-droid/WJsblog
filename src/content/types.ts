@@ -35,6 +35,8 @@ export type Post = {
   /** Present when the post was published via zjads /api/posts */
   bodyHtml?: string
   source?: 'static' | 'api'
+  /** Show a PR/AD badge on cards and the article header */
+  isPr?: boolean
 }
 
 export type Product = {
