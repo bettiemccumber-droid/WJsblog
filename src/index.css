@@ -4,12 +4,12 @@
 
 @layer base {
   :root {
-    --wj-bg: 255 255 255;
-    --wj-text: 17 24 39;
-    --wj-muted: 107 114 128;
-    --wj-border: 229 231 235;
+    --wj-bg: 243 246 250;
+    --wj-text: 18 26 43;
+    --wj-muted: 90 100 118;
+    --wj-border: 213 222 233;
     --wj-card: 255 255 255;
-    --wj-accent: 234 88 12; /* orange-600 */
+    --wj-accent: 212 85 10;
   }
 
   html {
@@ -17,13 +17,16 @@
   }
 
   body {
-    @apply bg-white text-slate-900 antialiased;
-    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial,
-      'Apple Color Emoji', 'Segoe UI Emoji';
+    @apply bg-atmosphere text-ink-900 antialiased font-sans;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: rgba(232, 106, 23, 0.22);
   }
 
   a {
-    @apply text-slate-900 hover:text-orange-600;
+    @apply text-ink-900 transition-colors hover:text-signal-600;
   }
 }
 
@@ -32,11 +35,32 @@
     @apply mx-auto w-full max-w-6xl px-4;
   }
 
+  .full-bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
   .card {
-    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+    @apply rounded-2xl border border-mist-200/90 bg-white/85 shadow-soft backdrop-blur-sm;
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:border-slate-300;
+    @apply inline-flex items-center rounded-lg border border-mist-200 bg-white/70 px-3 py-1 text-xs font-medium text-ink-800 hover:border-signal-500/40 hover:text-signal-700;
+  }
+
+  .section-kicker {
+    @apply font-display text-xs font-bold uppercase tracking-[0.22em] text-signal-600;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-signal-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-signal-700;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-xl border border-white/35 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20;
   }
 }

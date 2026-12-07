@@ -73,13 +73,11 @@ export function BlogPage() {
 
       <section className="space-y-5">
         <div className="card p-6 sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-orange-700">
-            Blog
-          </p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+          <p className="section-kicker">Blog</p>
+          <h1 className="section-title mt-3 text-2xl sm:text-3xl">
             Articles on products, platforms, and workflows
           </h1>
-          <p className="mt-3 max-w-prose text-sm text-slate-600">
+          <p className="mt-3 max-w-prose text-sm text-ink-700/75">
             Filter by category, search by keywords, and browse newest to oldest.
           </p>
 

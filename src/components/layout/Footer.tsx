@@ -1,29 +1,47 @@
+import { Link } from 'react-router-dom'
 import { SocialWidget } from '../widgets/SocialWidget'
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white">
-      <div className="container-wj grid gap-6 py-10 md:grid-cols-2 md:items-start">
+    <footer className="relative overflow-hidden border-t border-ink-800 bg-ink-950 text-mist-100">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(700px_280px_at_15%_0%,rgba(232,106,23,0.22),transparent_60%)]" />
+      <div className="container-wj relative grid gap-8 py-12 md:grid-cols-[1.2fr_.8fr] md:items-start">
         <div>
-          <p className="text-sm font-semibold text-slate-900">ChronoBlog</p>
-          <p className="mt-2 max-w-prose text-sm text-slate-600">
-            A clean, practical blog about products, platforms, and workflows —
-            written in plain English.
+          <p className="font-display text-2xl font-bold tracking-tight text-white">
+            Chrono<span className="text-signal-500">Blog</span>
           </p>
-          <p className="mt-3 text-xs text-slate-600">
+          <p className="mt-3 max-w-prose text-sm leading-relaxed text-mist-200/90">
+            Practical writing on products, platforms, and workflows — fewer
+            buzzwords, clearer trade-offs.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
+            <Link to="/blog" className="text-white hover:text-signal-500">
+              Blog
+            </Link>
+            <Link to="/products" className="text-white hover:text-signal-500">
+              Products
+            </Link>
+            <Link to="/about" className="text-white hover:text-signal-500">
+              About
+            </Link>
+            <Link to="/contact" className="text-white hover:text-signal-500">
+              Contact
+            </Link>
+          </div>
+          <p className="mt-5 text-xs text-mist-200/70">
             Phone:{' '}
             <a
               href="tel:13958990266"
-              className="font-semibold text-slate-800 hover:text-orange-700"
+              className="font-semibold text-mist-100 hover:text-signal-500"
             >
               13958990266
             </a>
           </p>
-          <p className="mt-2 max-w-prose text-xs text-slate-500">
+          <p className="mt-2 max-w-prose text-xs text-mist-200/55">
             Disclosure: As an Amazon Associate, we may earn from qualifying
             purchases.
           </p>
-          <p className="mt-4 text-xs text-slate-500">
+          <p className="mt-5 text-xs text-mist-200/45">
             © {new Date().getFullYear()} ChronoBlog. All rights reserved.
           </p>
         </div>
@@ -34,4 +52,3 @@ export function Footer() {
     </footer>
   )
 }
-

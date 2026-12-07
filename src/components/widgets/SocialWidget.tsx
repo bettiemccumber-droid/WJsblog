@@ -25,9 +25,9 @@ const items: SocialItem[] = [
 
 export function SocialWidget() {
   return (
-    <div className="card p-5">
-      <p className="text-sm font-semibold text-slate-900">Follow</p>
-      <p className="mt-1 text-sm text-slate-600">
+    <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm">
+      <p className="font-display text-sm font-bold text-white">Follow</p>
+      <p className="mt-1 text-sm text-mist-200/75">
         Social links that actually work.
       </p>
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -37,9 +37,9 @@ export function SocialWidget() {
             href={href}
             target={internal ? undefined : '_blank'}
             rel={internal ? undefined : 'noreferrer'}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-mist-100 transition hover:border-signal-500/40 hover:bg-white/10 hover:text-white"
           >
-            <Icon className="h-4 w-4 text-slate-500" aria-hidden="true" />
+            <Icon className="h-4 w-4 text-signal-500" aria-hidden="true" />
             <span className="truncate">{label}</span>
           </a>
         ))}
@@ -47,4 +47,3 @@ export function SocialWidget() {
     </div>
   )
 }
-

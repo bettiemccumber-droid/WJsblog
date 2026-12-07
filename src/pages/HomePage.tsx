@@ -1,10 +1,34 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { products } from '../content/products'
 import { PostCard } from '../components/blog/PostCard'
 import { useMergedPosts } from '../hooks/useMergedPosts'
 
 const heroBg = '/hero.png'
+
+const topics = [
+  {
+    title: 'Product reviews',
+    text: 'Hardware and everyday tools tested for real work.',
+    to: '/blog?category=Product%20Reviews',
+  },
+  {
+    title: 'Platform picks',
+    text: 'Clear comparisons so you choose with fewer regrets.',
+    to: '/blog?category=Platform%20Picks',
+  },
+  {
+    title: 'Workflows',
+    text: 'Simple systems that cut busywork and keep focus.',
+    to: '/blog?category=Workflows',
+  },
+  {
+    title: 'AI tools',
+    text: 'Use AI to think better — not to generate noise.',
+    to: '/blog?category=AI%20Tools',
+  },
+]
 
 export function HomePage() {
   const { posts } = useMergedPosts()
@@ -12,192 +36,187 @@ export function HomePage() {
   const featuredProducts = products.slice(0, 3)
 
   return (
-    <div className="space-y-10">
-      <section className="card overflow-hidden">
-        <div className="relative">
-          <div
-            className="h-[320px] w-full bg-slate-100 sm:h-[380px]"
-            style={{
-              backgroundImage: `url(${heroBg})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/20 to-transparent" />
+    <div>
+      <section className="relative min-h-[78vh] overflow-hidden bg-ink-950 sm:min-h-[86vh]">
+        <img
+          src={heroBg}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover animate-slow-zoom"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none'
+          }}
+        />
+        <div className="absolute inset-0 bg-hero-veil" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(232,106,23,0.2),transparent_40%)]" />
 
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5 text-orange-600" />
-              English blog • Clean reviews • Practical picks
-            </div>
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-              ChronoBlog
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              A modern, no-fluff blog about products, platforms, and workflows.
-              Discover tools worth your time—then use them with less friction.
+        <div className="container-wj relative flex min-h-[78vh] flex-col justify-end pb-14 pt-24 sm:min-h-[86vh] sm:pb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+            className="max-w-3xl"
+          >
+            <p className="font-display text-6xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-7xl md:text-8xl">
+              Chrono
+              <span className="text-signal-500">Blog</span>
             </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                to="/blog"
-                className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-700"
-              >
+            <h1 className="mt-6 max-w-xl font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              Tools worth your time
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-mist-100/85 sm:text-lg">
+              Practical reviews of products, platforms, and workflows — written
+              to help you decide faster and work with less friction.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/blog" className="btn-primary">
                 Explore the blog <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link
-                to="/products"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
-              >
+              <Link to="/products" className="btn-secondary">
                 Product picks
               </Link>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-[1.2fr_.8fr]">
-        <div className="card p-6 sm:p-8">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            What you’ll find here
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
+      <section className="container-wj py-14 sm:py-16">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.5 }}
+        >
+          <p className="section-kicker">Focus areas</p>
+          <h2 className="section-title mt-3">What you’ll find here</h2>
+          <p className="mt-3 max-w-2xl text-base text-ink-700/80">
             Reviews that focus on trade-offs, platform picks you can trust, and
             workflows that reduce busywork.
           </p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {[
-              {
-                title: 'Product reviews',
-                text: 'Hardware & everyday tools—tested for real work.',
-              },
-              {
-                title: 'Platform picks',
-                text: 'Choose the right platform with fewer regrets.',
-              },
-              {
-                title: 'Workflows',
-                text: 'Simple systems for focus and consistency.',
-              },
-              {
-                title: 'AI tools',
-                text: 'Use AI to think better, not to generate noise.',
-              },
-            ].map((x) => (
-              <div
-                key={x.title}
-                className="rounded-2xl border border-slate-200 bg-white p-4"
-              >
-                <p className="text-sm font-semibold text-slate-900">{x.title}</p>
-                <p className="mt-1 text-sm text-slate-600">{x.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        </motion.div>
 
-        <div className="card p-6 sm:p-8">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            Start here
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            New around here? These sections are designed to be skim-friendly.
-          </p>
-          <div className="mt-5 space-y-3">
-            <Link
-              to="/blog?category=Product%20Reviews"
-              className="block rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-slate-300 hover:bg-slate-50"
+        <div className="mt-10 grid gap-0 border-y border-mist-200 md:grid-cols-2">
+          {topics.map((topic, index) => (
+            <motion.div
+              key={topic.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.4, delay: index * 0.06 }}
             >
-              <p className="text-sm font-semibold text-slate-900">
-                Product Reviews
-              </p>
-              <p className="mt-1 text-sm text-slate-600">
-                The best picks for desk setups and daily work.
-              </p>
-            </Link>
-            <Link
-              to="/blog?category=Platform%20Picks"
-              className="block rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-slate-300 hover:bg-slate-50"
-            >
-              <p className="text-sm font-semibold text-slate-900">
-                Platform Picks
-              </p>
-              <p className="mt-1 text-sm text-slate-600">
-                Choose platforms with clear comparisons.
-              </p>
-            </Link>
-            <Link
-              to="/products"
-              className="block rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-slate-300 hover:bg-slate-50"
-            >
-              <p className="text-sm font-semibold text-slate-900">
-                Product page
-              </p>
-              <p className="mt-1 text-sm text-slate-600">
-                Curated recommendations with details and photos.
-              </p>
-            </Link>
-          </div>
+              <Link
+                to={topic.to}
+                className={[
+                  'group flex h-full items-start justify-between gap-4 px-1 py-7 transition hover:bg-white/55 sm:px-4',
+                  index % 2 === 0 ? 'md:border-r md:border-mist-200' : '',
+                  index < 2 ? 'border-b border-mist-200' : '',
+                ].join(' ')}
+              >
+                <div>
+                  <p className="font-display text-xl font-bold text-ink-900 group-hover:text-signal-600">
+                    {topic.title}
+                  </p>
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-700/75">
+                    {topic.text}
+                  </p>
+                </div>
+                <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-ink-700/35 transition group-hover:text-signal-600" />
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </section>
 
-      <section>
+      <section className="container-wj pb-14 sm:pb-16">
         <div className="flex items-end justify-between gap-4">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            Latest posts
-          </h2>
+          <div>
+            <p className="section-kicker">Reading list</p>
+            <h2 className="section-title mt-3">Latest posts</h2>
+          </div>
           <Link
             to="/blog"
-            className="text-sm font-semibold text-orange-700 hover:text-orange-800"
+            className="hidden text-sm font-semibold text-signal-700 hover:text-signal-600 sm:inline-flex"
           >
             View all
           </Link>
         </div>
-        <div className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {latest.map((p) => (
-            <PostCard key={p.id} post={p} />
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {latest.map((p, index) => (
+            <motion.div
+              key={p.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+            >
+              <PostCard post={p} />
+            </motion.div>
           ))}
+        </div>
+        <div className="mt-6 sm:hidden">
+          <Link to="/blog" className="text-sm font-semibold text-signal-700">
+            View all posts
+          </Link>
         </div>
       </section>
 
-      <section>
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            Product recommendations
-          </h2>
-          <Link
-            to="/products"
-            className="text-sm font-semibold text-orange-700 hover:text-orange-800"
-          >
-            Browse products
-          </Link>
-        </div>
-        <div className="mt-4 grid gap-5 md:grid-cols-3">
-          {featuredProducts.map((p) => (
+      <section className="border-y border-mist-200 bg-white/45 py-14 sm:py-16">
+        <div className="container-wj">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="section-kicker">Curated</p>
+              <h2 className="section-title mt-3">Product recommendations</h2>
+            </div>
             <Link
-              key={p.id}
-              to={`/products/${p.slug}`}
-              className="card overflow-hidden transition hover:shadow-md"
+              to="/products"
+              className="hidden text-sm font-semibold text-signal-700 hover:text-signal-600 sm:inline-flex"
             >
-              <div className="aspect-[16/10] overflow-hidden bg-slate-100">
-                <img
-                  src={p.image.src}
-                  alt={p.image.alt}
-                  className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-5">
-                <p className="text-sm font-semibold text-slate-900">{p.name}</p>
-                <p className="mt-1 text-sm text-slate-600">{p.tagline}</p>
-                <p className="mt-3 text-xs font-semibold text-slate-500">
-                  {p.priceHint} • {p.rating.toFixed(1)} / 5
-                </p>
-              </div>
+              Browse products
             </Link>
-          ))}
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {featuredProducts.map((p, index) => (
+              <motion.div
+                key={p.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+              >
+                <Link
+                  to={`/products/${p.slug}`}
+                  className="group block overflow-hidden rounded-2xl border border-mist-200 bg-white transition hover:-translate-y-0.5 hover:border-signal-500/35"
+                >
+                  <div className="aspect-[16/10] overflow-hidden bg-mist-100">
+                    <img
+                      src={p.image.src}
+                      alt={p.image.alt}
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <p className="font-display text-lg font-bold text-ink-900 group-hover:text-signal-600">
+                      {p.name}
+                    </p>
+                    <p className="mt-1 text-sm text-ink-700/75">{p.tagline}</p>
+                    <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-ink-700/55">
+                      {p.priceHint} · {p.rating.toFixed(1)} / 5
+                    </p>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+          <div className="mt-6 sm:hidden">
+            <Link
+              to="/products"
+              className="text-sm font-semibold text-signal-700"
+            >
+              Browse products
+            </Link>
+          </div>
         </div>
       </section>
     </div>
   )
 }
-

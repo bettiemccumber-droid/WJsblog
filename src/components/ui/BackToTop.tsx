@@ -17,7 +17,7 @@ export function BackToTop() {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-md transition hover:border-slate-300 hover:bg-slate-50"
+      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-xl border border-mist-200 bg-white/90 px-4 py-2 text-sm font-semibold text-ink-800 shadow-soft backdrop-blur transition hover:border-signal-500/40 hover:text-signal-700"
       aria-label="Back to top"
     >
       <ArrowUp className="h-4 w-4" aria-hidden="true" />
@@ -25,4 +25,3 @@ export function BackToTop() {
     </button>
   )
 }
-
