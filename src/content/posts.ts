@@ -1,4 +1,5 @@
 import type { Post, PostCategory } from './types'
+import osechi2027Html from './articles/osechi-2027-hayawari.html?raw'
 
 function byDateDesc(a: Post, b: Post) {
   return b.dateISO.localeCompare(a.dateISO)
@@ -13,6 +14,23 @@ export const categories: PostCategory[] = [
 ]
 
 const rawPosts = [
+  {
+    id: 'p-2026-12-07-osechi-2027-hayawari',
+    slug: '2027-osechi-hayawari-luxurious-new-year',
+    title: '2027年のおせちはこれに決めた！早割を賢く利用して贅沢な年末年始を',
+    excerpt:
+      '12月に入ってから本気で調べた、2027年おせちの早割活用メモ。人数・冷蔵庫・冷蔵盛り付けの観点で選んだ記録です。',
+    dateISO: '2026-12-07',
+    category: 'Product Reviews',
+    tags: ['osechi', 'japan', 'new-year', 'hayawari'],
+    coverImage: {
+      src: '/articles/osechi-2027/osechi-wayo-01.jpg',
+      alt: '和洋折衷のおせち三段重',
+    },
+    readingTimeMinutes: 8,
+    blocks: [],
+    bodyHtml: osechi2027Html,
+  },
   {
     id: 'p-2026-03-22-home-office-essentials',
     slug: 'home-office-essentials-i-actually-use-2026',

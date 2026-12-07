@@ -24,12 +24,18 @@ export function PostPage() {
   const [bodyLoading, setBodyLoading] = useState(false)
   const [bodyFailed, setBodyFailed] = useState(false)
 
+  const inlineHtml =
+    typeof post?.bodyHtml === 'string' && post.bodyHtml.trim()
+      ? post.bodyHtml
+      : null
   const needsApiBody =
-    !!post && (post.source === 'api' || post.blocks.length === 0)
+    !!post &&
+    !inlineHtml &&
+    (post.source === 'api' || post.blocks.length === 0)
 
   useEffect(() => {
     if (!slug || !post || !needsApiBody) {
-      setBodyHtml(null)
+      setBodyHtml(inlineHtml)
       setBodyFailed(false)
       setBodyLoading(false)
       return
@@ -61,7 +67,7 @@ export function PostPage() {
     return () => {
       cancelled = true
     }
-  }, [slug, post, needsApiBody])
+  }, [slug, post, needsApiBody, inlineHtml])
 
   if (listLoading && !post) {
     return (
@@ -143,15 +149,15 @@ export function PostPage() {
           </div>
 
           <div className="p-6 sm:p-10">
-            {needsApiBody ? (
-              bodyLoading ? (
+            {inlineHtml || needsApiBody ? (
+              bodyLoading && !inlineHtml ? (
                 <p className="text-sm text-slate-600">Loading content…</p>
-              ) : bodyFailed || bodyHtml == null ? (
+              ) : bodyFailed || (bodyHtml == null && !inlineHtml) ? (
                 <p className="text-sm text-slate-600">
                   Could not load this article body. Please try again later.
                 </p>
               ) : (
-                <HtmlBody html={bodyHtml} />
+                <HtmlBody html={(inlineHtml || bodyHtml) as string} />
               )
             ) : (
               <ContentRenderer blocks={post.blocks} />
