@@ -57,8 +57,8 @@ export function HomePage() {
             className="max-w-3xl"
           >
             <p className="font-display text-6xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-7xl md:text-8xl">
-              Chrono
-              <span className="text-signal-500">Blog</span>
+              synapse
+              <span className="text-signal-500">wave</span>
             </p>
             <h1 className="mt-6 max-w-xl font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               Tools worth your time

@@ -8,7 +8,7 @@ export function Footer() {
       <div className="container-wj relative grid gap-8 py-12 md:grid-cols-[1.2fr_.8fr] md:items-start">
         <div>
           <p className="font-display text-2xl font-bold tracking-tight text-white">
-            Chrono<span className="text-signal-500">Blog</span>
+            synapse<span className="text-signal-500">wave</span>
           </p>
           <p className="mt-3 max-w-prose text-sm leading-relaxed text-mist-200/90">
             Practical writing on products, platforms, and workflows — fewer
@@ -42,7 +42,7 @@ export function Footer() {
             purchases.
           </p>
           <p className="mt-5 text-xs text-mist-200/45">
-            © {new Date().getFullYear()} ChronoBlog. All rights reserved.
+            © {new Date().getFullYear()} synapsewave. All rights reserved.
           </p>
         </div>
         <div className="md:justify-self-end">

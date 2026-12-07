@@ -39,7 +39,7 @@ function byDateDesc(a: Post, b: Post) {
 }
 
 /**
- * Map a public API list item into the ChronoBlog Post shape.
+ * Map a public API list item into the synapsewave Post shape.
  * Body HTML is loaded separately on the detail page.
  */
 export function apiPostToPost(item: PublicApiPost): Post | null {

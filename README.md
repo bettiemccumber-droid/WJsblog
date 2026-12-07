@@ -1,4 +1,4 @@
-# ChronoBlog (English Blog Site)
+# synapsewave (English Blog Site)
 
 Modern, clean multi-category blog + product recommendations site.
 
